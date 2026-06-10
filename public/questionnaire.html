@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Research Questionnaire</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+<h1>Research on the Poor Performance of Students in Mathematics</h1>
+</header>
+
+<div class="container">
+
+<h2>Survey Questionnaire</h2>
+
+<div class="info-box">
+  <p><strong>Note:</strong> All fields are required. Your responses will be kept confidential.</p>
+</div>
+
+<div id="successMessage" class="success" style="display: none;">
+  ✅ Thank you! Your response has been submitted successfully.
+  <br><a href="index.html" style="color: #155724; text-decoration: underline;">Return to Home</a>
+</div>
+
+<div id="errorMessage" class="error" style="display: none;"></div>
+
+<form id="survey">
+
+<div class="question">
+<p><b>1. What is the main reason students perform poorly in Mathematics?</b></p>
+<label><input type="radio" name="q1" value="Lack of interest" required> Lack of interest</label>
+<label><input type="radio" name="q1" value="Poor teaching methods"> Poor teaching methods</label>
+<label><input type="radio" name="q1" value="Lack of practice"> Lack of practice</label>
+<label><input type="radio" name="q1" value="Fear of Mathematics"> Fear of Mathematics</label>
+</div>
+
+<div class="question">
+<p><b>2. Do you enjoy learning Mathematics?</b></p>
+<label><input type="radio" name="q2" value="Yes" required> Yes</label>
+<label><input type="radio" name="q2" value="Sometimes"> Sometimes</label>
+<label><input type="radio" name="q2" value="Rarely"> Rarely</label>
+<label><input type="radio" name="q2" value="No"> No</label>
+</div>
+
+<div class="question">
+<p><b>3. How often do you study Mathematics?</b></p>
+<label><input type="radio" name="q3" value="Every day" required> Every day</label>
+<label><input type="radio" name="q3" value="3-4 times a week"> 3-4 times a week</label>
+<label><input type="radio" name="q3" value="Once a week"> Once a week</label>
+<label><input type="radio" name="q3" value="Never"> Never</label>
+</div>
+
+<div class="question">
+<p><b>4. Which topic is most difficult?</b></p>
+<label><input type="radio" name="q4" value="Algebra" required> Algebra</label>
+<label><input type="radio" name="q4" value="Geometry"> Geometry</label>
+<label><input type="radio" name="q4" value="Trigonometry"> Trigonometry</label>
+<label><input type="radio" name="q4" value="Statistics"> Statistics</label>
+</div>
+
+<div class="question">
+<p><b>5. Does your teacher explain Mathematics well?</b></p>
+<label><input type="radio" name="q5" value="Very well" required> Very well</label>
+<label><input type="radio" name="q5" value="Well"> Well</label>
+<label><input type="radio" name="q5" value="Fairly"> Fairly</label>
+<label><input type="radio" name="q5" value="Poorly"> Poorly</label>
+</div>
+
+<div class="question">
+<p><b>6. How often do you ask questions in class?</b></p>
+<label><input type="radio" name="q6" value="Always" required> Always</label>
+<label><input type="radio" name="q6" value="Often"> Often</label>
+<label><input type="radio" name="q6" value="Sometimes"> Sometimes</label>
+<label><input type="radio" name="q6" value="Never"> Never</label>
+</div>
+
+<div class="question">
+<p><b>7. What suggestions do you have for improving students' performance in Mathematics?</b></p>
+<textarea name="q7" rows="6" style="width:100%; box-sizing: border-box;" placeholder="Please share your thoughts..."></textarea>
+</div>
+
+<div class="button-group">
+  <button type="submit" class="btn btn-primary">📤 Submit Response</button>
+  <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+</div>
+
+</form>
+
+</div>
+
+<footer>
+<p>Thank you for participating in this research.</p>
+</footer>
+
+<script>
+document.getElementById("survey").addEventListener("submit", async function(e){
+  e.preventDefault();
+  
+  const form = document.getElementById("survey");
+  const successMsg = document.getElementById("successMessage");
+  const errorMsg = document.getElementById("errorMessage");
+  const formData = new FormData(form);
+  
+  // Convert FormData to object
+  const responses = {
+    q1: formData.get("q1"),
+    q2: formData.get("q2"),
+    q3: formData.get("q3"),
+    q4: formData.get("q4"),
+    q5: formData.get("q5"),
+    q6: formData.get("q6"),
+    q7: formData.get("q7")
+  };
+  
+  try {
+    const response = await fetch('/api/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(responses)
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      errorMsg.style.display = "none";
+      successMsg.style.display = "block";
+      form.reset();
+      window.scrollTo(0, 0);
+    } else {
+      errorMsg.textContent = "Error: " + data.message;
+      errorMsg.style.display = "block";
+    }
+  } catch (error) {
+    errorMsg.textContent = "Network error: " + error.message;
+    errorMsg.style.display = "block";
+  }
+});
+</script>
+
+</body>
+</html>
